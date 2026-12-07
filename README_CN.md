@@ -23,14 +23,33 @@
 
 ## 一键终端检测（CLI）
 
+两个客户端脚本源码已完整开源在本仓库（[`check.sh`](./check.sh) 与 [`check.ps1`](./check.ps1)），与官网 `ezinip.com` 托管版本**逐字节一致**。你可以先审查代码，再通过官网、GitHub Raw 或本地下载运行。
+
 ### Linux / macOS（Bash）
 ```bash
+# 方式 1：通过官网一键运行
 curl -sL https://ezinip.com/check.sh | bash
+
+# 方式 2：直接通过本 GitHub 仓库运行
+curl -sL https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.sh | bash
+
+# 方式 3：先下载审查再执行
+git clone https://github.com/YuJiaoChiu/ezinip-cli.git
+cd ezinip-cli && less check.sh && bash ./check.sh
 ```
 
-### Windows（PowerShell）
+### Windows（兼容 PowerShell 5.1 与 7+）
 ```powershell
+# 方式 1：通过官网一键运行
 irm https://ezinip.com/check.ps1 | iex
+
+# 方式 2：直接通过本 GitHub 仓库运行
+irm https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.ps1 | iex
+```
+
+### 校验官网与 GitHub 脚本一致性
+```bash
+diff -u <(curl -sL https://ezinip.com/check.sh) <(curl -sL https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.sh) && echo "完全一致"
 ```
 
 ### 查询指定 IP（彩色 ANSI 终端报告）
@@ -104,6 +123,18 @@ curl -s "https://ezinip.com/api/geo?ip=1.1.1.1&format=json"
 - AI / LLM 友好文档：https://ezinip.com/llms.txt · https://ezinip.com/llms-full.txt
 
 ---
+
+## 仓库文件与开源范围说明
+
+| 文件 | 说明 |
+| --- | --- |
+| [`check.sh`](./check.sh) | Linux / macOS Bash 客户端脚本（本地环境变量、9 项解锁、Claude 14 域、25 端口检测，仅调用公开 `/api/cli`） |
+| [`check.ps1`](./check.ps1) | Windows PowerShell 客户端脚本（兼容系统自带 PowerShell 5.1 与 7+） |
+| [`rules/claude.list`](./rules/claude.list) | Shadowrocket / Surge / Quantumult X 14 域 + `34.8.0.0/16` 分流规则集 |
+| [`rules/claude-clash.yaml`](./rules/claude-clash.yaml) | Clash / Mihomo `rule-providers` 规则文件 |
+| [`LICENSE`](./LICENSE) | MIT 开源协议 |
+
+> **开源范围说明**：本仓库开源所有在用户本机执行的**客户端检测脚本与公开分流规则**，方便安全审查与离线复用；服务端多库聚合逻辑、限流缓存及上游风控 API Key（`.env`）继续保持私有。
 
 ## 隐私声明
 

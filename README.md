@@ -23,14 +23,33 @@ English | [简体中文](./README_CN.md)
 
 ## Quick Start (One-Line CLI)
 
+All client scripts live right in this repository ([`check.sh`](./check.sh) & [`check.ps1`](./check.ps1)) and match the hosted copies on `ezinip.com` byte-for-byte. You can inspect them first, run via `ezinip.com`, run directly from GitHub Raw, or clone locally.
+
 ### Linux / macOS (Bash)
 ```bash
+# Hosted official endpoint
 curl -sL https://ezinip.com/check.sh | bash
+
+# Or directly from this GitHub repository
+curl -sL https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.sh | bash
+
+# Or inspect before running
+git clone https://github.com/YuJiaoChiu/ezinip-cli.git
+cd ezinip-cli && less check.sh && bash ./check.sh
 ```
 
-### Windows (PowerShell)
+### Windows (PowerShell 5.1 & 7+)
 ```powershell
+# Hosted official endpoint
 irm https://ezinip.com/check.ps1 | iex
+
+# Or directly from this GitHub repository
+irm https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.ps1 | iex
+```
+
+### Verify Script Integrity (SHA-256)
+```bash
+diff -u <(curl -sL https://ezinip.com/check.sh) <(curl -sL https://raw.githubusercontent.com/YuJiaoChiu/ezinip-cli/main/check.sh) && echo "IDENTICAL"
 ```
 
 ### Inspect a Specific IP (ANSI Colored Report)
@@ -124,6 +143,18 @@ Query parameters:
 - **Machine-Readable Docs (for AI Agents / LLMs)**: https://ezinip.com/llms.txt · https://ezinip.com/llms-full.txt
 
 ---
+
+## Repository Contents & Open-Source Scope
+
+| File | Description |
+| --- | --- |
+| [`check.sh`](./check.sh) | Linux / macOS Bash diagnostic script (local env, 9 AI/streaming unlocks, Claude 14 domains, Port 25, calls public `/api/cli`) |
+| [`check.ps1`](./check.ps1) | Windows PowerShell 5.1 & 7+ diagnostic script (compatible with built-in Windows PowerShell) |
+| [`rules/claude.list`](./rules/claude.list) | Shadowrocket / Surge / Quantumult X 14-domain + `34.8.0.0/16` split-tunnel rule-set |
+| [`rules/claude-clash.yaml`](./rules/claude-clash.yaml) | Clash / Mihomo classical rule-provider payload |
+| [`LICENSE`](./LICENSE) | MIT License |
+
+> **Scope note:** This repository open-sources the **client-side scripts and split-tunnel rule-sets** so users can audit every command executed on their machine before running it. Server-side aggregation, rate-limiting, caching, and upstream threat-intel API keys (`.env`) remain private on `ezinip.com`.
 
 ## Privacy
 

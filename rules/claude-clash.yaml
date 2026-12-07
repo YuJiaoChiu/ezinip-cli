@@ -1,0 +1,18 @@
+# EZinIP (ezinip.com) — Clash / Mihomo Claude 防漏分流规则集 (behavior: classical)
+payload:
+  - DOMAIN-SUFFIX,claude.ai # Claude 主站
+  - DOMAIN-SUFFIX,anthropic.com # Anthropic 官网与 API
+  - DOMAIN-SUFFIX,claude.com # Claude 生态域
+  - DOMAIN-SUFFIX,claudeusercontent.com # Artifacts / 用户内容
+  - DOMAIN-SUFFIX,claude.app # Claude 应用域
+  - DOMAIN-SUFFIX,claudemcpcontent.com # MCP 扩展内容
+  - DOMAIN-SUFFIX,clau.de # Claude 短链域
+  - DOMAIN,api-iam.intercom.io # Intercom 客服身份鉴权
+  - DOMAIN,nexus-websocket-a.intercom.io # Intercom WebSocket 实时通道
+  - DOMAIN,us5.datadoghq.com # Datadog 遥测监控
+  - DOMAIN,r.stripe.com # Stripe 支付风控遥测
+  - DOMAIN,us.sentry.io # Sentry 异常日志上报
+  - DOMAIN-SUFFIX,siftscience.com # Sift 反欺诈风控引擎
+  - DOMAIN,fcmtoken.googleapis.com # Google FCM 推送 Token
+  - IP-CIDR,34.8.0.0/16,no-resolve # Anthropic 关联 GCP IP 段
+  - DOMAIN-SUFFIX,ezinip.com # 同步将检测站走同一节点，便于网页直接验货

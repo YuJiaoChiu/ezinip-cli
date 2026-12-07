@@ -1,0 +1,7 @@
+# Preserve Unix LF line endings so SHA-256 matches https://ezinip.com byte-for-byte
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.list text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf

@@ -1,0 +1,21 @@
+# EZinIP (ezinip.com) — Claude 完整防漏分流规则集 (14 域名 + 1 IP 段)
+# 放置在通用规则之前，并指向同一个固定纯净出口节点（禁止负载均衡/自动切换）
+# 适用：Shadowrocket (小火箭) RULE-SET / Clash (Mihomo) rule-providers (behavior: classical)
+
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN,api-iam.intercom.io
+DOMAIN,nexus-websocket-a.intercom.io
+DOMAIN,us5.datadoghq.com
+DOMAIN,r.stripe.com
+DOMAIN,us.sentry.io
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN,fcmtoken.googleapis.com
+IP-CIDR,34.8.0.0/16,no-resolve
+# 同步将检测站走同一节点，便于网页直接核验真实 AI 出口
+DOMAIN-SUFFIX,ezinip.com
